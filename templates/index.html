@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Plagiarism Checker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Plagiarism Checker</h1>
+
+<form action="/check" method="POST" enctype="multipart/form-data">
+
+<input type="file" name="files" multiple accept=".txt">
+
+<br><br>
+
+<button type="submit">Check Plagiarism</button>
+
+</form>
+
+{% if error %}
+
+<p class="error">{{ error }}</p>
+
+{% endif %}
+
+{% if results %}
+
+<h2>Results</h2>
+
+<table>
+
+<tr>
+
+<th>File 1</th>
+
+<th>File 2</th>
+
+<th>Similarity</th>
+
+</tr>
+
+{% for result in results %}
+
+<tr>
+
+<td>{{ result.file1 }}</td>
+
+<td>{{ result.file2 }}</td>
+
+<td>
+
+{% if result.score >= 80 %}
+
+<span class="high">{{ result.score }}%</span>
+
+{% elif result.score >= 50 %}
+
+<span class="medium">{{ result.score }}%</span>
+
+{% else %}
+
+<span class="low">{{ result.score }}%</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+venv/
+env/
+
+# Flask
+instance/
+
+# VS Code
+.vscode/
+
+# Uploaded files
+uploads/*
+
+# OS files
+.DS_Store
+Thumbs.db
